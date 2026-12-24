@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@font-face { font-family: Poppins; font-weight: 300; font-display: swap; src: url("/fonts/Poppins-Light.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url("/fonts/Poppins-Regular.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url("/fonts/Poppins-Medium.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url("/fonts/Poppins-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url("/fonts/Poppins-Bold.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 800; font-display: swap; src: url("/fonts/Poppins-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: MoonGet; font-weight: 900; font-display: swap; src: url("/fonts/MoonGet.woff2") format("woff2"); }
+
+@theme {
+  --color-primary: #002260;
+  --color-border: #002260;
+  --color-surface: #fff8e0;
+  --color-on-primary: #fff8e0;
+  --color-card: #fdfaed;
+  --color-muted: #6ea1fe;
+  --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif;
+  --font-display: MoonGet, Poppins, system-ui, sans-serif;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-surface text-primary font-sans antialiased; overscroll-behavior: none; }
+  :focus-visible { outline: 3px solid var(--color-muted); outline-offset: 2px; }
+  button:not(:disabled), [role="tab"], label:has(input) { cursor: pointer; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-primary text-on-primary; }
+  .btn-outline { @apply bg-transparent text-primary; }
+  .btn-danger { @apply border-red-700 bg-red-700 text-white; }
+  .btn-plain { @apply min-h-9 border-transparent px-3 underline underline-offset-4; }
+  .input { @apply h-14 w-full min-w-0 rounded-xl border border-border/60 bg-card px-4 text-base disabled:opacity-60; }
+  textarea.input { @apply h-28 py-3; }
+  .card { @apply min-w-0 rounded-2xl border border-border/50 bg-card p-4 break-words; }
+  .grid-cards { @apply grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-3; }
+}
+
+/* Tints an SVG icon with the current text colour. */
+.icon { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; background-color: currentColor; mask: var(--icon) center / contain no-repeat; }
+
+.safe-area {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
